@@ -17,11 +17,31 @@ wt start       # begin your work day
 wt pause       # take a break
 wt resume      # back to work
 wt stop        # end your day
+wt help        # show all commands at a glance
 ```
 
 ---
 
 ## Commands
+
+### `wt help`
+Prints a formatted reference table of all available commands with descriptions and usage examples directly in the terminal.
+
+```
+$ wt help
+╭────────────────────── Work Timer — Command Reference ──────────────────────╮
+│ Command        │ Description                                  │ Example     │
+│ wt             │ Show current status (same as wt status)      │ wt          │
+│ wt start       │ Start a new work session                     │ wt start    │
+│ wt pause       │ Pause work and start a break                 │ wt pause    │
+│ wt resume      │ End break and resume working                 │ wt resume   │
+│ wt stop        │ Stop the timer for end of day                │ wt stop     │
+│ ...            │ ...                                          │ ...         │
+╰────────────────────────────────────────────────────────────────────────────╯
+Run any command with --help for full option details, e.g. wt config --help
+```
+
+---
 
 ### `wt start`
 Starts a new work session. The timer must be idle.

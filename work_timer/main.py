@@ -275,6 +275,43 @@ def log(
         console.print(Panel(t, title=f"[bold]Work Log — last {days} day(s)[/bold]", border_style="blue", expand=False))
 
 
+@app.command(name="help")
+def help_cmd():
+    """Show all available commands with descriptions and examples."""
+    commands = [
+        ("wt", "Show current status (same as wt status)", "wt"),
+        ("wt start", "Start a new work session", "wt start"),
+        ("wt pause", "Pause work and start a break", "wt pause"),
+        ("wt resume", "End break and resume working", "wt resume"),
+        ("wt stop", "Stop the timer for end of day", "wt stop"),
+        ("wt status", "Show current timer state and today's progress", "wt status"),
+        ("wt dashboard", "Live-updating dashboard (day/week/month); exit with Ctrl-C", "wt dashboard --refresh 10"),
+        ("wt config", "View or update configuration (daily hours, weekly hours, alert)", "wt config --daily-hours 8 --weekly-hours 40 --alert 20"),
+        ("wt log", "Show a log of recent work sessions", "wt log --days 30 --csv"),
+        ("wt reset", "Delete all sessions for today and reset timer to idle", "wt reset --force"),
+        ("wt help", "Show this help overview", "wt help"),
+    ]
+
+    t = Table(box=box.ROUNDED, show_header=True, header_style="bold dim", expand=False)
+    t.add_column("Command", style="bold cyan", no_wrap=True)
+    t.add_column("Description")
+    t.add_column("Example", style="dim")
+
+    for cmd, desc, example in commands:
+        t.add_row(cmd, desc, example)
+
+    console.print()
+    console.print(Panel(
+        t,
+        title="[bold]Work Timer — Command Reference[/bold]",
+        border_style="blue",
+        expand=False,
+    ))
+    console.print(
+        "[dim]Run any command with [bold]--help[/bold] for full option details, e.g. [bold]wt config --help[/bold][/dim]\n"
+    )
+
+
 @app.command()
 def reset(
     force: bool = typer.Option(False, "--force", "-f", help="Skip confirmation prompt."),
